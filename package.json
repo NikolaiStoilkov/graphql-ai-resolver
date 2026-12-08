@@ -6,7 +6,8 @@
     "dev": "tsx watch --env-file-if-exists=.env src/main/server.ts",
     "start": "tsx --env-file-if-exists=.env src/main/server.ts",
     "test": "vitest run",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "dev:offline": "LLM_PROVIDER=fake tsx watch --env-file-if-exists=.env src/main/server.ts"
   },
   "license": "ISC",
   "type": "module",
