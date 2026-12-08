@@ -1,0 +1,81 @@
+"""
+LLM-backed fields. Every result is validated against a Zod schema before it is returned,
+so clients always get the types below — never free-form model text.
+"""
+type Query {
+  "Short health check that does not call the model."
+  health: String!
+
+  "Summarize text within a word budget."
+  summarize(text: String!, maxWords: Int = 120, style: SummaryStyle = PARAGRAPH): Summary!
+
+  "Classify a customer support ticket and route it to a team."
+  classifyTicket(text: String!): TicketClassification!
+}
+
+enum SummaryStyle {
+  PARAGRAPH
+  BULLETS
+  TLDR
+}
+
+enum TicketCategory {
+  BILLING
+  BUG
+  ACCOUNT_ACCESS
+  FEATURE_REQUEST
+  HOW_TO
+  OTHER
+}
+
+enum TicketPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum Sentiment {
+  NEGATIVE
+  NEUTRAL
+  POSITIVE
+}
+
+type Summary {
+  summary: String!
+  keyPoints: [String!]!
+  language: String!
+  wordCount: Int!
+  meta: CallMetadata!
+}
+
+type TicketClassification {
+  category: TicketCategory!
+  priority: TicketPriority!
+  sentiment: Sentiment!
+  "Model's probability that the category is correct (0..1)."
+  confidence: Float!
+  summary: String!
+  reasoning: String!
+  "Team the ticket is routed to (domain rule, not model output)."
+  team: String!
+  needsHumanReview: Boolean!
+  meta: CallMetadata!
+}
+
+type CallMetadata {
+  model: String!
+  promptVersion: String!
+  latencyMs: Int!
+  attempts: Int!
+  usage: TokenUsage!
+  "Estimated USD cost, null for unknown models."
+  costUsd: Float
+}
+
+type TokenUsage {
+  inputTokens: Int!
+  outputTokens: Int!
+  cacheReadInputTokens: Int!
+  cacheCreationInputTokens: Int!
+}
