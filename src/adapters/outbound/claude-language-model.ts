@@ -1,4 +1,4 @@
-import Anthropic from "@anthropic-ai/sdk";
+import Anthropic, { CredentialsError } from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { InvalidModelOutputError, ModelRefusedError, ModelUnavailableError } from "../../core/domain/errors.js";
 import type { LanguageModel, StructuredRequest, StructuredResponse } from "../../core/ports/language-model.js";
@@ -59,6 +59,8 @@ export class ClaudeLanguageModel implements LanguageModel {
 }
 
 function mapError(error: unknown): Error {
+  console.error("[ClaudeLanguageModel]", error);
+  if (error instanceof CredentialsError) return new ModelUnavailableError("No Claude credentials found. Run `ant auth login` or set ANTHROPIC_API_KEY, then restart the server.", false);
   if (error instanceof Anthropic.AuthenticationError || error instanceof Anthropic.PermissionDeniedError)
     return new ModelUnavailableError("Claude credentials are missing or invalid.", false);
   if (error instanceof Anthropic.RateLimitError) return new ModelUnavailableError("Rate limited by the model provider.");
