@@ -1,0 +1,25 @@
+{
+  "name": "graphql-ai-resolver",
+  "version": "0.1.0",
+  "description": "GraphQL API with LLM-backed resolvers validated by Zod",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=.env src/main/server.ts",
+    "start": "tsx --env-file-if-exists=.env src/main/server.ts",
+    "test": "vitest run",
+    "typecheck": "tsc"
+  },
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
+    "@apollo/server": "^5.5.4",
+    "graphql": "^16.15.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.12"
+  }
+}
